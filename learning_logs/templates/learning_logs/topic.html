@@ -1,0 +1,17 @@
+{% extends 'learning_logs/base.html'%}
+
+ {% block content%}
+ <p>Topic: {{topic}} </p>
+ <p>entries:   </p>
+ <p><a href="{% url 'learning_logs:new_entry' topic.id %}">add new entry</a></p>
+ <ul>
+    {%for entry in entries%}
+    <li>
+      <p>{{entry.date_added}}</p>
+      <p>{{entry.text}}</p>
+   </li>
+    {%empty%}
+    <li>NO entry</li>
+    {%endfor%}
+ </ul>
+ {% endblock content%}
